@@ -74,7 +74,7 @@ class TMDAgent(flax.struct.PyTreeNode):
             return self.mrn_distance(x, y)
 
     @jax.jit
-    def contrastive_loss(self, batch, grad_params):
+    def critic_loss(self, batch, grad_params):
         batch_size = batch['observations'].shape[0]
 
         phi = self.network.select('phi')(batch['observations'], batch['actions'], params=grad_params)
@@ -132,10 +132,10 @@ class TMDAgent(flax.struct.PyTreeNode):
             (contrastive_loss, backup_loss, action_invariance_loss),
             critic_loss,
             {
-                'critic_loss': critic_loss,
+                'contrastive_loss': contrastive_loss,
                 'action_invariance_loss': action_invariance_loss,
                 'backup_loss': backup_loss,
-                'contrastive_loss': contrastive_loss,
+                'critic_loss': critic_loss,
                 'binary_accuracy': jnp.mean((logits > 0) == I),
                 'categorical_accuracy': jnp.mean(correct),
                 'logits_pos': logits_pos,
@@ -196,7 +196,7 @@ class TMDAgent(flax.struct.PyTreeNode):
         info = {}
         rng = rng if rng is not None else self.rng
 
-        (contrastive_loss, backup_loss, action_invariance_loss), critic_loss, critic_info = self.contrastive_loss(
+        (contrastive_loss, backup_loss, action_invariance_loss), critic_loss, critic_info = self.critic_loss(
             batch, grad_params
         )
         for k, v in critic_info.items():
