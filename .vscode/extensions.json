@@ -1,0 +1,12 @@
+{
+    // Recommended VS Code extensions for this project
+    "recommendations": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "charliermarsh.ruff",
+        "ms-toolsai.jupyter",
+        "GitHub.copilot",
+        "eamodio.gitlens",
+        "ms-vscode.makefile-tools"
+    ]
+}

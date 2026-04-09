@@ -1,0 +1,306 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Setup: Install Environment",
+            "type": "shell",
+            "command": "./setup_env.sh",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "Setup: Activate Virtual Environment",
+            "type": "shell",
+            "command": "source .venv/bin/activate && echo 'Environment activated. Run your commands now.'",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Train: TMD (Quick Debug)",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python impls/main.py --agent=agents/tmd.py --env_name=antmaze-large-navigate-v0 --run_group=Debug --seed=0 --train_steps=10000 --log_interval=1000 --eval_interval=5000",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}",
+                    "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Train: TMD (Full)",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python impls/main.py --agent=agents/tmd.py --env_name=antmaze-large-navigate-v0 --run_group=Experiment --seed=0 --train_steps=1000000 --log_interval=5000 --eval_interval=100000",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}",
+                    "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated",
+                "focus": true
+            },
+            "group": "build"
+        },
+        {
+            "label": "Train: CMD (Quick Debug)",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python impls/main.py --agent=agents/cmd.py --env_name=antmaze-large-navigate-v0 --run_group=Debug --seed=0 --train_steps=10000 --log_interval=1000",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}",
+                    "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "build"
+        },
+        {
+            "label": "Train: GCIQL (Quick Debug)",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python impls/main.py --agent=agents/gciql.py --env_name=antmaze-large-navigate-v0 --run_group=Debug --seed=0 --train_steps=10000",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}",
+                    "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "build"
+        },
+        {
+            "label": "Train: HIQL (Quick Debug)",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python impls/main.py --agent=agents/hiql.py --env_name=antmaze-large-navigate-v0 --run_group=Debug --seed=0 --train_steps=10000",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}",
+                    "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "build"
+        },
+        {
+            "label": "Data: Generate LocoMaze",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python data_gen_scripts/generate_locomaze.py",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "Data: Generate ManipSpace",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python data_gen_scripts/generate_manipspace.py",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "Data: Generate PowderWorld",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python data_gen_scripts/generate_powderworld.py",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "Data: Generate AntSoccer",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python data_gen_scripts/generate_antsoccer.py",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "Verify: JAX Installation",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python -c \"import jax; print(f'JAX version: {jax.__version__}'); print(f'Devices: {jax.devices()}'); print(f'Default backend: {jax.default_backend()}')\"",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "test"
+        },
+        {
+            "label": "Verify: All Imports",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python -c \"import jax, flax, distrax, optax, dm_control, gym, gymnasium, wandb, matplotlib, moviepy; print('✓ All core dependencies imported successfully')\"",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "test"
+        },
+        {
+            "label": "Verify: GPU Memory",
+            "type": "shell",
+            "command": "nvidia-smi",
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "test"
+        },
+        {
+            "label": "Clean: Remove Checkpoints",
+            "type": "shell",
+            "command": "rm -rf exp/",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "Clean: Remove Cache",
+            "type": "shell",
+            "command": "find . -type d -name '__pycache__' -exec rm -rf {} + 2>/dev/null; find . -type f -name '*.pyc' -delete 2>/dev/null; echo 'Cache cleaned'",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "W&B: Login",
+            "type": "shell",
+            "command": "source .venv/bin/activate && wandb login",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "W&B: Set Offline Mode",
+            "type": "shell",
+            "command": "echo 'export WANDB_MODE=offline' >> .env && echo 'W&B offline mode set in .env'",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        },
+        {
+            "label": "Help: Show Training Arguments",
+            "type": "shell",
+            "command": "source .venv/bin/activate && python impls/main.py --help",
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PYTHONPATH": "${workspaceFolder}"
+                }
+            },
+            "problemMatcher": [],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "group": "none"
+        }
+    ]
+}

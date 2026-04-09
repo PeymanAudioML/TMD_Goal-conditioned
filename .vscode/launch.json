@@ -1,0 +1,210 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug: TMD Training (AntMaze)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/impls/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+            },
+            "args": [
+                "--agent=agents/tmd.py",
+                "--env_name=antmaze-large-navigate-v0",
+                "--run_group=Debug",
+                "--seed=0",
+                "--train_steps=10000",
+                "--log_interval=1000",
+                "--eval_interval=5000"
+            ]
+        },
+        {
+            "name": "Debug: CMD Training (AntMaze)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/impls/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+            },
+            "args": [
+                "--agent=agents/cmd.py",
+                "--env_name=antmaze-large-navigate-v0",
+                "--run_group=Debug",
+                "--seed=0",
+                "--train_steps=10000",
+                "--log_interval=1000",
+                "--eval_interval=5000"
+            ]
+        },
+        {
+            "name": "Debug: GCIQL Training",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/impls/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+            },
+            "args": [
+                "--agent=agents/gciql.py",
+                "--env_name=antmaze-large-navigate-v0",
+                "--run_group=Debug",
+                "--seed=0",
+                "--train_steps=10000"
+            ]
+        },
+        {
+            "name": "Debug: HIQL Training",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/impls/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+            },
+            "args": [
+                "--agent=agents/hiql.py",
+                "--env_name=antmaze-large-navigate-v0",
+                "--run_group=Debug",
+                "--seed=0"
+            ]
+        },
+        {
+            "name": "Debug: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+            }
+        },
+        {
+            "name": "Debug: Generate AntMaze Data",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/data_gen_scripts/generate_locomaze.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+            },
+            "args": [
+                "--help"
+            ]
+        },
+        {
+            "name": "Debug: Generate ManipSpace Data",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/data_gen_scripts/generate_manipspace.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+            },
+            "args": [
+                "--help"
+            ]
+        },
+        {
+            "name": "Debug: SAC Training (Online)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/data_gen_scripts/main_sac.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false"
+            }
+        },
+        {
+            "name": "Debug: Custom Args (Edit Me)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/impls/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+                "WANDB_MODE": "offline"
+            },
+            "args": [
+                // Edit these arguments as needed
+                "--agent=agents/tmd.py",
+                "--env_name=antmaze-large-navigate-v0",
+                "--run_group=Debug",
+                "--seed=0",
+                "--train_steps=1000",
+                "--log_interval=100"
+            ]
+        },
+        {
+            "name": "Debug: With GPU Profiling",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/impls/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+                "JAX_ENABLE_X64": "true",
+                "JAX_DEBUG_NANS": "true"
+            },
+            "args": [
+                "--agent=agents/tmd.py",
+                "--env_name=antmaze-large-navigate-v0",
+                "--run_group=Debug",
+                "--train_steps=1000"
+            ]
+        },
+        {
+            "name": "Debug: CPU Only Mode",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/impls/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": false,
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}",
+                "XLA_PYTHON_CLIENT_PREALLOCATE": "false",
+                "JAX_PLATFORMS": "cpu"
+            },
+            "args": [
+                "--agent=agents/tmd.py",
+                "--env_name=antmaze-large-navigate-v0",
+                "--run_group=Debug-CPU",
+                "--train_steps=1000"
+            ]
+        }
+    ]
+}

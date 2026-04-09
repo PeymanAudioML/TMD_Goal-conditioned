@@ -20,7 +20,9 @@ dependencies = [
     "jax==0.4.28",
     "jaxlib==0.4.28+cuda12.cudnn89; platform_system == 'Linux'",
     "nvidia-cudnn-cu11>=8.9,<9.0; platform_system == 'Linux'",
+    "nvidia-cuda-runtime-cu12>=12.4; platform_system == 'Linux'",
     "nvidia-cuda-cupti-cu12>=12.4; platform_system == 'Linux'",
+    "nvidia-cufft-cu12>=11.0; platform_system == 'Linux'",
     "nvidia-cusolver-cu12>=11.7.3.90; platform_system == 'Linux'",
     "jaxlib==0.4.28; platform_system == 'Darwin'",
 ]

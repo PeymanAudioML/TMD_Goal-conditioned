@@ -6,3 +6,39 @@ dist/
 .DS_Store
 .idea/
 .ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+.env.local
+
+# Experiment outputs
+exp/
+experiments/
+checkpoints/
+results/
+outputs/
+
+# Weights & Biases
+wandb/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Data (large files)
+data/
+datasets/
+*.hdf5
+*.pkl
+*.pickle
+
+# Videos and visualizations
+*.mp4
+*.avi
+*.gif
